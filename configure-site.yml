@@ -30,8 +30,11 @@
         mode: "0644"
         backup: true
         validate: "/usr/sbin/nginx -t -c %s"
+      notify: nginx_config_changed
 
+  handlers:
     - name: Reload Nginx
       ansible.builtin.service:
         name: nginx
         state: reloaded
+      listen: nginx_config_changed
